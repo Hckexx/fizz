@@ -1,0 +1,111 @@
+.letter {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: calc(5vh + 40px) 20px calc(5vh + 60px);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.letter[data-started] { opacity: 1; }
+
+.letter-stack { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 560px; }
+
+.letter-seal {
+  z-index: 3;
+  width: 54px;
+  height: 54px;
+  margin-bottom: -27px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #f4c3cf;
+  background: radial-gradient(circle at 30% 28%, #e0607f 0%, #b83a5e 38%, #8e2247 72%, #5e1230 100%);
+  box-shadow: 0 8px 20px rgba(184, 58, 94, 0.5), inset 0 -4px 6px rgba(0, 0, 0, 0.3), inset 2px 2px 3px rgba(255, 255, 255, 0.25);
+}
+
+.letter-paper {
+  position: relative;
+  width: 100%;
+  padding: 56px clamp(22px, 7vw, 46px) clamp(30px, 6vw, 44px);
+  border-radius: 3px;
+  background: linear-gradient(145deg, #f8eee7 0%, #efe0d8 100%);
+  border: 1px solid rgba(95, 55, 65, 0.15);
+  box-shadow: 0 40px 90px -25px rgba(0, 0, 0, 0.65), 0 0 60px -20px rgba(196, 96, 122, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(20px, 4.8vw, 26px);
+  line-height: 1.55;
+  color: #3d2830;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.letter-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(rgba(70, 40, 45, 0.35) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+.letter-body { position: relative; z-index: 1; }
+
+.letter-p { margin: 16px 0 0; }
+.letter-greeting { margin-top: 0; font-size: 1.25em; font-style: italic; }
+.letter-signoff { margin-top: 30px; text-align: right; font-style: italic; margin-bottom: 0; }
+.letter-name { margin-top: 2px; text-align: right; font-size: 1.5em; font-style: italic; color: #8d3c53; }
+
+/* text that has not been written yet still takes up space (so the page never jumps) */
+.letter-ghost { visibility: hidden; }
+
+/* the pen tip */
+.letter-pen {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: #8d3c53;
+  animation: penBlink 0.9s step-end infinite;
+}
+@keyframes penBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+
+.letter-hint {
+  margin: 28px 0 0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(95, 55, 65, 0.45);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.letter-hint[data-show='true'] { opacity: 1; }
+
+.letter-next {
+  margin-top: 34px;
+  padding: 13px 28px;
+  border: 1px solid rgba(196, 96, 122, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: #f4c3cf;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 1.4s ease var(--d, 0s), transform 1.4s ease var(--d, 0s), background 0.3s ease;
+}
+.letter-next[data-show='true'] { opacity: 1; transform: none; pointer-events: auto; }
+.letter-next:hover { background: rgba(196, 96, 122, 0.12); }

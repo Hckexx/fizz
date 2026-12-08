@@ -1,0 +1,32 @@
+.vc { position: relative; z-index: 10; min-height: 100dvh; padding: calc(5vh + 40px) 24px calc(5vh + 36px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: fadeInUp 1.4s ease both; }
+.vc-head { margin-bottom: clamp(20px, 4dvh, 40px); }
+.vc-title { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(2.6rem, 11vw, 4.4rem); letter-spacing: -0.02em; color: #f4e4e9; }
+.vc-sub { margin: 10px 0 0; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: #7a5a66; }
+
+/* video */
+.vc-frame { position: relative; width: fit-content; max-width: min(86vw, 420px); border-radius: 8px; overflow: hidden; cursor: pointer; background: #1a0d12; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8), 0 0 70px -20px rgba(196, 96, 122, 0.45); border: 1px solid rgba(196, 96, 122, 0.25); }
+.vc-frame video { display: block; width: auto; height: auto; max-width: 100%; max-height: 54dvh; background: #1a0d12; }
+.vc-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; display: grid; place-items: center; border-radius: 50%; background: rgba(184, 58, 94, 0.88); box-shadow: 0 0 0 8px rgba(184, 58, 94, 0.2), 0 10px 30px rgba(0, 0, 0, 0.5); transition: opacity 0.5s ease, transform 0.4s ease; pointer-events: none; animation: vcPulse 2.4s ease-in-out infinite; }
+.vc-play[data-playing='true'] { opacity: 0; transform: scale(0.8); animation: none; }
+.vc-frame:hover .vc-play[data-playing='true'] { opacity: 0.85; }
+.vc-tri { width: 0; height: 0; margin-left: 5px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.vc-pause { width: 20px; height: 22px; border-left: 6px solid #fff; border-right: 6px solid #fff; }
+@keyframes vcPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+/* audio: spinning record */
+.vc-record { position: relative; width: min(66vw, 300px, 36dvh); aspect-ratio: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vc-disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: repeating-radial-gradient(circle at center, #1b1014 0 2px, #2b1a20 2px 4px); box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.85), 0 0 60px -14px rgba(196, 96, 122, 0.5); animation: vcSpin 5s linear infinite; animation-play-state: paused; }
+.vc-record[data-playing='true'] .vc-disc { animation-play-state: running; }
+.vc-label { width: 34%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: 1.5rem; color: #f4c3cf; background: radial-gradient(circle at 30% 28%, #e0607f, #b83a5e 40%, #8e2247 75%, #5e1230); box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.15); }
+.vc-arm { position: absolute; right: 7%; top: -5%; width: 7px; height: 56%; border-radius: 6px; background: linear-gradient(#d9c7ce, #8d7b82); transform-origin: 50% 5px; transform: rotate(-8deg); transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5); }
+.vc-arm::after { content: ''; position: absolute; left: -3px; bottom: -4px; width: 13px; height: 9px; border-radius: 2px; background: #5a3d48; }
+.vc-record[data-playing='true'] .vc-arm { transform: rotate(21deg); }
+@keyframes vcSpin { to { transform: rotate(360deg); } }
+.vc-toggle { margin-top: 22px; padding: 10px 22px; border: 1px solid rgba(196, 96, 122, 0.5); border-radius: 999px; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: #f4c3cf; cursor: pointer; }
+
+.vc-bar { width: min(78vw, 340px); height: 2px; margin-top: 22px; background: rgba(196, 96, 122, 0.2); border-radius: 2px; overflow: hidden; }
+.vc-bar-fill { height: 100%; background: linear-gradient(90deg, rgba(196, 96, 122, 0.4), #e8a4b5); box-shadow: 0 0 10px rgba(232, 164, 181, 0.6); }
+.vc-time { margin: 8px 0 0; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.25em; color: #7a5a66; font-variant-numeric: tabular-nums; }
+.vc-caption { margin: 14px 0 0; font-family: 'Caveat', cursive; font-size: clamp(19px, 5vw, 23px); color: #d9bfc7; }
+.vc-next { margin-top: 18px; opacity: 0.45; transition: opacity 1s ease, background 0.3s ease, box-shadow 1s ease; }
+.vc-next[data-ready='true'] { opacity: 1; box-shadow: 0 0 24px -4px rgba(196, 96, 122, 0.6); }

@@ -1,0 +1,61 @@
+/* Extra polish for the opening scenes (lock, loader, gate, prologue). */
+.atmosphere { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* prologue: words drift in one by one, the heart glows and pulses rings once drawn */
+.prologue-line .w {
+  display: inline-block;
+  margin-right: 0.28em;
+  opacity: 0;
+  animation: wordIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) + var(--w)) both;
+}
+.prologue-line .w:last-child { margin-right: 0; }
+@keyframes wordIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(7px); letter-spacing: 0.08em; }
+  to { opacity: 1; transform: none; filter: blur(0); letter-spacing: 0; }
+}
+.prologue-heartwrap { position: relative; display: grid; place-items: center; }
+.prologue-ring {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 164, 181, 0.5);
+  opacity: 0;
+  animation: ringOut 3.4s ease-out calc(var(--d) + 2.4s) infinite;
+}
+.prologue-ring.r2 { animation-delay: calc(var(--d) + 3.6s); }
+.prologue-ring.r3 { animation-delay: calc(var(--d) + 4.8s); }
+@keyframes ringOut { 0% { opacity: 0.6; transform: scale(0.4); } 100% { opacity: 0; transform: scale(2.4); } }
+
+/* loader: sparkles orbit the filling heart, a glow follows the progress */
+.loader-wrap { position: relative; display: grid; place-items: center; }
+.loader-orbit { position: absolute; inset: 0; animation: spin 9s linear infinite; --R: calc(clamp(90px, 20dvh, 150px) * 0.68); }
+.loader-orbit i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #ffd9e2;
+  box-shadow: 0 0 10px 3px rgba(255, 143, 171, 0.7);
+  transform: rotate(calc(var(--k) * 60deg)) translateY(calc(-1 * var(--R)));
+  opacity: calc(0.3 + var(--k) * 0.12);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-pct { text-shadow: 0 0 22px rgba(255, 143, 171, 0.45); }
+
+/* gate: the name glows softly */
+.gate-name { animation: nameGlow 5s ease-in-out 3.5s infinite; }
+@keyframes nameGlow {
+  0%, 100% { text-shadow: 0 0 0 rgba(255, 143, 171, 0); }
+  50% { text-shadow: 0 0 28px rgba(255, 143, 171, 0.55), 0 0 60px rgba(196, 96, 122, 0.35); }
+}
+
+/* lock */
+.lock-icon { animation: breathe 5s ease-in-out infinite, lockGlow 3.5s ease-in-out infinite; }
+@keyframes lockGlow { 0%, 100% { filter: drop-shadow(0 0 10px rgba(196, 96, 122, 0.35)); } 50% { filter: drop-shadow(0 0 26px rgba(255, 143, 171, 0.85)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-orbit, .prologue-ring { animation: none; }
+}
